@@ -23,3 +23,7 @@ __pycache__/
 .vscode/
 .idea/
 Thumbs.db
+
+# Notes de travail, gardees en local
+CLAUDE.md
+ENONCE.md
