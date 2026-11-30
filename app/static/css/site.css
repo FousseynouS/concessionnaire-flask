@@ -1,0 +1,28 @@
+/* le reste vient de Bootstrap : ici seulement la typographie et les photos */
+
+h1, h2, .prix, .chiffre {
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+}
+
+.prix {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.chiffre {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.photo-carte {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e9ecef;
+}
+
+.photo-fiche {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e9ecef;
+}

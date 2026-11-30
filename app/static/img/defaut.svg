@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e9ecef"/>
+  <path d="M95 190 l20-45 q6-13 20-13 h130 q14 0 20 13 l20 45 v30 h-25 v-12 h-180 v12 h-25 z" fill="none" stroke="#adb5bd" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="140" cy="195" r="10" fill="#adb5bd"/>
+  <circle cx="260" cy="195" r="10" fill="#adb5bd"/>
+  <text x="200" y="260" font-family="Segoe UI, sans-serif" font-size="18" fill="#6c757d" text-anchor="middle">Photo indisponible</text>
+</svg>

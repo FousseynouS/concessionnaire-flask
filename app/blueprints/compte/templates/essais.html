@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="mb-3">Mes demandes d'essai</h1>
+{% if demandes %}
+  <table class="table align-middle">
+    <thead><tr><th>Véhicule</th><th>Date souhaitée</th><th>Envoyée le</th><th>Statut</th></tr></thead>
+    <tbody>
+      {% for d in demandes %}
+        <tr>
+          <td>{{ d.vehicule.version.modele.nom_complet }}
+            <div class="small text-body-secondary">{{ d.vehicule.annee }}, {{ d.vehicule.prix|milliers }} €</div></td>
+          <td>{{ d.date_souhaitee.strftime('%d/%m/%Y') }}</td>
+          <td>{{ d.date_envoi.strftime('%d/%m/%Y') }}</td>
+          <td>
+            {% set couleur = {'nouvelle': 'secondary', 'acceptee': 'success', 'refusee': 'danger'}[d.statut] %}
+            <span class="badge text-bg-{{ couleur }}">{{ d.statut_libelle }}</span>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Aucune demande d'essai pour l'instant.</p>
+{% endif %}
+{% endblock %}

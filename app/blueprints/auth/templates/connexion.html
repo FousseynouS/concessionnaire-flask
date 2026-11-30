@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 420px">
+  <h1 class="mb-3">Connexion</h1>
+  <form method="post">
+    <div class="mb-2">
+      <label class="form-label" for="email">E-mail</label>
+      <input class="form-control" type="email" name="email" id="email" required autofocus>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="mdp">Mot de passe</label>
+      <input class="form-control" type="password" name="mdp" id="mdp" required>
+    </div>
+    <button class="btn btn-dark" type="submit">Se connecter</button>
+  </form>
+  <p class="mt-3 small">Pas encore de compte ?
+    <a href="{{ url_for('auth.inscription', next=request.args.get('next')) }}">Créer un compte</a></p>
+</div>
+{% endblock %}

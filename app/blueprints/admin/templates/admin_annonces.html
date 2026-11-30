@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="mb-0">Annonces</h1>
+  <a class="btn btn-dark btn-sm" href="{{ url_for('admin.nouvelle') }}">Nouvelle annonce</a>
+</div>
+<p class="text-body-secondary">{{ vehicules|length }} annonces, les plus récentes d'abord. Une annonce vendue n'apparaît plus dans le catalogue.</p>
+
+<table class="table table-sm align-middle">
+  <thead><tr><th>N°</th><th>Véhicule</th><th>Année</th><th class="text-end">Km</th><th class="text-end">Prix</th><th>En ligne le</th><th>Statut</th><th></th></tr></thead>
+  <tbody>
+    {% for v in vehicules %}
+      <tr class="{{ 'text-body-secondary' if v.statut == 'vendu' }}">
+        <td>{{ v.id }}</td>
+        <td>{{ v.version.modele.nom_complet }}<div class="small text-body-secondary">{{ v.version.description }}</div></td>
+        <td>{{ v.annee }}</td>
+        <td class="text-end">{{ v.kilometrage|milliers }}</td>
+        <td class="text-end">{{ v.prix|milliers }} €</td>
+        <td>{{ v.date_mise_en_ligne.strftime('%d/%m/%Y') }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.statut', vehicule_id=v.id) }}" class="btn-group btn-group-sm" role="group">
+            {% for valeur, libelle in statuts.items() %}
+              <button type="submit" name="statut" value="{{ valeur }}"
+                      class="btn {{ 'btn-dark' if v.statut == valeur else 'btn-outline-secondary' }}">{{ libelle }}</button>
+            {% endfor %}
+          </form>
+        </td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.modifier', vehicule_id=v.id) }}">Modifier</a>
+          <form method="post" action="{{ url_for('admin.supprimer', vehicule_id=v.id) }}" class="d-inline"
+                onsubmit="return confirm('Retirer définitivement l\'annonce n° {{ v.id }} ?');">
+            <button class="btn btn-outline-danger btn-sm" type="submit">Retirer</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

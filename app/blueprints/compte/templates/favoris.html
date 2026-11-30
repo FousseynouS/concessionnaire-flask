@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="mb-3">Mes favoris</h1>
+{% if vehicules %}
+  <table class="table align-middle">
+    <thead><tr><th>Véhicule</th><th>Année</th><th class="text-end">Kilométrage</th><th class="text-end">Prix</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+      {% for v in vehicules %}
+        <tr>
+          <td>
+            {% if v.statut != 'vendu' %}
+              <a href="{{ url_for('vehicules.fiche', vehicule_id=v.id) }}">{{ v.version.modele.nom_complet }}</a>
+            {% else %}
+              {{ v.version.modele.nom_complet }}
+            {% endif %}
+            <div class="small text-body-secondary">{{ v.version.description }}</div>
+          </td>
+          <td>{{ v.annee }}</td>
+          <td class="text-end">{{ v.kilometrage|milliers }} km</td>
+          <td class="text-end">{{ v.prix|milliers }} €</td>
+          <td>{{ v.statut_libelle }}</td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('compte.retirer_favori', vehicule_id=v.id) }}">
+              <button class="btn btn-outline-secondary btn-sm" type="submit">Retirer</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Tu n'as aucun favori. Ajoute-en depuis la fiche d'un véhicule.</p>
+{% endif %}
+{% endblock %}

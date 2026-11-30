@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand-md bg-dark navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index.index') }}">Concessionnaire</a>
+    <ul class="navbar-nav me-auto">
+      {% for endpoint, libelle, nom in [('vehicules.liste', 'Véhicules', 'vehicules'), ('marques.liste', 'Marques', 'marques'), ('index.credits', 'Crédits', 'credits')] %}
+        <li class="nav-item">
+          <a class="nav-link {{ 'active' if metadata.pagename == nom }}" href="{{ url_for(endpoint) }}">{{ libelle }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+    <ul class="navbar-nav align-items-md-center">
+      {% if g.utilisateur %}
+        {% if g.utilisateur.est_concessionnaire %}
+          <li class="nav-item"><a class="nav-link {{ 'active' if metadata.pagename == 'admin' }}" href="{{ url_for('admin.annonces') }}">Annonces</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if metadata.pagename == 'admin_essais' }}" href="{{ url_for('admin.essais') }}">Demandes d'essai</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link {{ 'active' if metadata.pagename == 'favoris' }}" href="{{ url_for('compte.favoris') }}">Mes favoris</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if metadata.pagename == 'essais' }}" href="{{ url_for('compte.essais') }}">Mes essais</a></li>
+        {% endif %}
+        <li class="nav-item"><span class="navbar-text mx-2">{{ g.utilisateur.nom }}</span></li>
+        <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.deconnexion') }}">Déconnexion</a></li>
+      {% else %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.inscription') }}">Créer un compte</a></li>
+        <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.connexion') }}">Connexion</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>

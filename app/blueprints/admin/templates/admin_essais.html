@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="mb-3">Demandes d'essai</h1>
+{% if demandes %}
+  <table class="table align-middle">
+    <thead><tr><th>Envoyée le</th><th>Client</th><th>Véhicule</th><th>Date souhaitée</th><th>Message</th><th>Statut</th></tr></thead>
+    <tbody>
+      {% for d in demandes %}
+        <tr>
+          <td>{{ d.date_envoi.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td>{{ d.utilisateur.nom }}<div class="small text-body-secondary">{{ d.utilisateur.email }}</div></td>
+          <td>N° {{ d.vehicule.id }}, {{ d.vehicule.version.modele.nom_complet }}</td>
+          <td>{{ d.date_souhaitee.strftime('%d/%m/%Y') }}</td>
+          <td class="small">{{ d.message or "" }}</td>
+          <td>
+            {% if d.statut == 'nouvelle' %}
+              <form method="post" action="{{ url_for('admin.repondre', demande_id=d.id) }}" class="d-flex gap-1">
+                <button class="btn btn-outline-success btn-sm" name="statut" value="acceptee">Accepter</button>
+                <button class="btn btn-outline-danger btn-sm" name="statut" value="refusee">Refuser</button>
+              </form>
+            {% else %}
+              <span class="badge text-bg-{{ 'success' if d.statut == 'acceptee' else 'danger' }}">{{ d.statut_libelle }}</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Aucune demande d'essai.</p>
+{% endif %}
+{% endblock %}

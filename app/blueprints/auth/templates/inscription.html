@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 420px">
+  <h1 class="mb-3">Créer un compte</h1>
+  <form method="post">
+    <div class="mb-2">
+      <label class="form-label" for="nom">Nom</label>
+      <input class="form-control" type="text" name="nom" id="nom" value="{{ request.form.get('nom', '') }}" required autofocus>
+    </div>
+    <div class="mb-2">
+      <label class="form-label" for="email">E-mail</label>
+      <input class="form-control" type="email" name="email" id="email" value="{{ request.form.get('email', '') }}" required>
+    </div>
+    <div class="mb-2">
+      <label class="form-label" for="mdp">Mot de passe (8 caractères minimum)</label>
+      <input class="form-control" type="password" name="mdp" id="mdp" minlength="8" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="mdp2">Confirme le mot de passe</label>
+      <input class="form-control" type="password" name="mdp2" id="mdp2" minlength="8" required>
+    </div>
+    <button class="btn btn-dark" type="submit">Créer le compte</button>
+  </form>
+</div>
+{% endblock %}

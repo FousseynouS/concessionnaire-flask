@@ -1,0 +1,25 @@
+# Données ADEME : à télécharger (voir README), le dossier reste grâce à .gitkeep
+data/*
+!data/.gitkeep
+
+# Photos téléchargées par photos_wikipedia.py
+app/static/img/modeles/*
+!app/static/img/modeles/.gitkeep
+
+# Base de données
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Éditeurs et système
+.vscode/
+.idea/
+Thumbs.db

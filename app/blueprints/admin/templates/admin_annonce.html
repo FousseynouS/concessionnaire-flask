@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="mb-3">{{ titre }}</h1>
+<form method="post" style="max-width: 720px">
+  <div class="mb-3">
+    <label class="form-label" for="version_id">Version</label>
+    <select class="form-select" name="version_id" id="version_id" required>
+      <option value="">Choisir une version</option>
+      {% for nom_modele, groupe in versions|groupby('modele.nom_complet') %}
+        <optgroup label="{{ nom_modele }}">
+          {% for ver in groupe %}
+            <option value="{{ ver.id }}" {{ 'selected' if valeurs.version_id == ver.id }}>
+              {{ ver.description }} · {{ ver.energie_libelle }} · neuf {{ ver.prix_neuf|milliers }} €
+            </option>
+          {% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4">
+      <label class="form-label" for="annee">Année</label>
+      <input class="form-control" type="number" name="annee" id="annee" min="1990" value="{{ valeurs.annee or '' }}" required>
+    </div>
+    <div class="col-sm-4">
+      <label class="form-label" for="kilometrage">Kilométrage</label>
+      <input class="form-control" type="number" name="kilometrage" id="kilometrage" min="0" value="{{ valeurs.kilometrage if valeurs.kilometrage is not none else '' }}" required>
+    </div>
+    <div class="col-sm-4">
+      <label class="form-label" for="prix">Prix (€)</label>
+      <input class="form-control" type="number" name="prix" id="prix" min="1" value="{{ valeurs.prix or '' }}" required>
+    </div>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6">
+      <label class="form-label" for="couleur">Couleur</label>
+      <select class="form-select" name="couleur" id="couleur" required>
+        {% for c in couleurs %}
+          <option {{ 'selected' if valeurs.couleur == c }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-sm-6">
+      <label class="form-label" for="statut">Statut</label>
+      <select class="form-select" name="statut" id="statut">
+        {% for valeur, libelle in statuts.items() %}
+          <option value="{{ valeur }}" {{ 'selected' if valeurs.statut == valeur }}>{{ libelle }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <button class="btn btn-dark" type="submit">Enregistrer</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.annonces') }}">Annuler</a>
+</form>
+{% endblock %}

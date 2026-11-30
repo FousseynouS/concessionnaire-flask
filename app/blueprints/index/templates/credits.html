@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="mb-4">Crédits</h1>
+
+<h2 class="h4">Données</h2>
+<p>
+  Les modèles, leurs versions et leurs caractéristiques viennent du jeu de données
+  <a href="https://www.data.gouv.fr/datasets/ademe-car-labelling">« Car Labelling »</a> de l'ADEME,
+  publié sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">licence ouverte Etalab 2.0</a>
+  (fichier du 14/10/2026). Les annonces d'occasion, elles, sont fictives : générées à partir de ces versions.
+</p>
+
+<h2 class="h4 mt-4">Photos</h2>
+<p>Les photos viennent de Wikimedia Commons, sous licence libre. Pour chacune : son auteur, sa licence et la page d'origine.</p>
+{% if modeles %}
+  <table class="table table-sm align-middle">
+    <thead><tr><th>Modèle</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead>
+    <tbody>
+      {% for m in modeles %}
+        <tr>
+          <td>{{ m.nom_complet }}</td>
+          <td>{{ m.photo_auteur or "Inconnu" }}</td>
+          <td>{{ m.photo_licence or "Non précisée" }}</td>
+          <td><a href="{{ m.photo_source }}">Page du fichier</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="text-body-secondary">Aucune photo pour l'instant : lance <code>photos_wikipedia.py</code>.</p>
+{% endif %}
+{% endblock %}

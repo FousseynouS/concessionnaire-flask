@@ -1,0 +1,16 @@
+{# une carte du catalogue ; attend une variable v (un Vehicule avec version, modele et marque charges) #}
+<div class="card h-100">
+  <a href="{{ url_for('vehicules.fiche', vehicule_id=v.id) }}">
+    <img src="{{ url_for('static', filename=v.version.modele.image) }}" class="card-img-top photo-carte"
+         alt="{{ v.version.modele.nom_complet }}" loading="lazy">
+  </a>
+  <div class="card-body">
+    <h3 class="h6 card-title mb-1">
+      <a class="link-body-emphasis text-decoration-none" href="{{ url_for('vehicules.fiche', vehicule_id=v.id) }}">{{ v.version.modele.nom_complet }}</a>
+    </h3>
+    <p class="small text-body-secondary mb-2">{{ v.annee }} · {{ v.kilometrage|milliers }} km · {{ v.version.energie_libelle }}</p>
+    <p class="prix mb-0">{{ v.prix|milliers }} €
+      {% if v.statut == 'reserve' %}<span class="badge text-bg-warning align-middle ms-1">Réservé</span>{% endif %}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% set modele = v.version.modele %}
+
+{% block content %}
+<p class="small mb-2"><a href="{{ url_for('vehicules.liste') }}">Catalogue</a> / {{ modele.marque.nom }}</p>
+<h1 class="mb-1">{{ modele.nom_complet }}</h1>
+<p class="text-body-secondary">{{ v.version.description }}</p>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <img src="{{ url_for('static', filename=modele.image) }}" class="photo-fiche rounded border" alt="{{ modele.nom_complet }}">
+    {% if modele.photo %}
+      <p class="small text-body-secondary mt-1">
+        Photo : {{ modele.photo_auteur or "auteur inconnu" }}, {{ modele.photo_licence or "licence non précisée" }},
+        <a href="{{ modele.photo_source }}">source</a>.
+        Le modèle photographié peut différer de la version vendue.
+      </p>
+    {% endif %}
+  </div>
+
+  <div class="col-lg-5">
+    <p class="prix fs-2 mb-0">{{ v.prix|milliers }} €</p>
+    <p class="small text-body-secondary">Prix neuf : {{ v.version.prix_neuf|milliers }} €
+      {% if v.statut == 'reserve' %}<span class="badge text-bg-warning ms-1">Réservé</span>{% endif %}</p>
+
+    <table class="table table-sm">
+      <tbody>
+        <tr><th class="fw-normal text-body-secondary">Année</th><td>{{ v.annee }}</td></tr>
+        <tr><th class="fw-normal text-body-secondary">Kilométrage</th><td>{{ v.kilometrage|milliers }} km</td></tr>
+        <tr><th class="fw-normal text-body-secondary">Couleur</th><td>{{ v.couleur }}</td></tr>
+        <tr><th class="fw-normal text-body-secondary">Énergie</th><td>{{ v.version.energie_libelle }}</td></tr>
+        <tr><th class="fw-normal text-body-secondary">Boîte</th><td>{{ v.version.boite_libelle or "Non précisée" }}</td></tr>
+        <tr><th class="fw-normal text-body-secondary">Carrosserie</th><td>{{ v.version.carrosserie_libelle or "Non précisée" }}</td></tr>
+        <tr><th class="fw-normal text-body-secondary">Puissance fiscale</th><td>{{ v.version.puissance_fiscale }} CV</td></tr>
+        {% if v.version.puissance_kw %}
+          <tr><th class="fw-normal text-body-secondary">Puissance</th><td>{{ v.version.puissance_kw|milliers }} kW</td></tr>
+        {% endif %}
+        <tr><th class="fw-normal text-body-secondary">Poids à vide</th><td>{{ v.version.poids|milliers }} kg</td></tr>
+        <tr><th class="fw-normal text-body-secondary">CO2 (cycle mixte)</th>
+            <td>{{ (v.version.co2|round|int ~ " g/km") if v.version.co2 is not none else "Non renseigné" }}</td></tr>
+      </tbody>
+    </table>
+
+    {% if g.utilisateur and not g.utilisateur.est_concessionnaire %}
+      <form method="post" action="{{ url_for('vehicules.basculer_favori', vehicule_id=v.id) }}" class="mb-4">
+        <button class="btn btn-outline-dark btn-sm" type="submit">{{ "Retirer des favoris" if favori else "Ajouter aux favoris" }}</button>
+      </form>
+
+      <h2 class="h5">Demander un essai</h2>
+      <form method="post" action="{{ url_for('vehicules.demander_essai', vehicule_id=v.id) }}">
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="date">Date souhaitée</label>
+          <input class="form-control form-control-sm" type="date" name="date" id="date" min="{{ aujourdhui }}" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="message">Message (facultatif)</label>
+          <textarea class="form-control form-control-sm" name="message" id="message" rows="2" maxlength="1000"></textarea>
+        </div>
+        <button class="btn btn-dark btn-sm" type="submit">Envoyer la demande</button>
+      </form>
+    {% elif not g.utilisateur %}
+      <a class="btn btn-outline-dark btn-sm" href="{{ url_for('auth.connexion', next=request.path) }}">Ajouter aux favoris</a>
+      <a class="btn btn-dark btn-sm" href="{{ url_for('auth.connexion', next=request.path) }}">Demander un essai</a>
+      <p class="small text-body-secondary mt-2">Il faut être connecté pour ajouter un favori ou demander un essai.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if autres %}
+  <h2 class="h4 mt-5 mb-3">Autres {{ modele.nom_complet }} disponibles</h2>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    {% for v in autres %}
+      <div class="col">{% include "_carte_vehicule.html" %}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

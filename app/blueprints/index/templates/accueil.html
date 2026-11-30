@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row g-4 align-items-end border-bottom pb-4 mb-4">
+  <div class="col-md-6">
+    <h1 class="mb-2">Véhicules d'occasion</h1>
+    <p class="mb-3 text-body-secondary">Toutes les annonces avec les caractéristiques officielles de l'ADEME.</p>
+    <a class="btn btn-dark" href="{{ url_for('vehicules.liste') }}">Voir le catalogue</a>
+  </div>
+  <div class="col-md-6 text-md-end">
+    <div class="chiffre">{{ nb_disponibles|milliers }}</div>
+    <div class="text-body-secondary">véhicules disponibles</div>
+  </div>
+</div>
+
+<h2 class="h4 mb-3">Derniers mis en ligne</h2>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mb-5">
+  {% for v in derniers %}
+    <div class="col">{% include "_carte_vehicule.html" %}</div>
+  {% endfor %}
+</div>
+
+<h2 class="h4 mb-3">Prix moyen par énergie</h2>
+<table class="table table-sm align-middle" style="max-width: 640px">
+  <thead><tr><th>Énergie</th><th class="text-end">Véhicules</th><th class="text-end">Prix moyen</th></tr></thead>
+  <tbody>
+    {% for energie, prix, nombre in prix_par_energie %}
+      <tr>
+        <td><a href="{{ url_for('vehicules.liste', energie=energie) }}">{{ libelles_energies.get(energie, energie) }}</a></td>
+        <td class="text-end">{{ nombre }}</td>
+        <td class="text-end">{{ prix|milliers }} €</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

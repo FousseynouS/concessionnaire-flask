@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 class="mb-4">Marques</h1>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-0 border-top border-start">
+  {% for marque, nombre in marques %}
+    <div class="col border-end border-bottom p-3">
+      {% if nombre %}
+        <a class="link-body-emphasis text-decoration-none fw-semibold" href="{{ url_for('vehicules.liste', marque=marque.id) }}">{{ marque.nom }}</a>
+      {% else %}
+        <span class="fw-semibold text-body-secondary">{{ marque.nom }}</span>
+      {% endif %}
+      <div class="small text-body-secondary">{{ nombre }} disponible{{ 's' if nombre > 1 }}</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
